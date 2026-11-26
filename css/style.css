@@ -50,6 +50,11 @@ html {
   scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
+/* атрибут hidden має перемагати display: grid/flex у компонентах */
+[hidden] {
+  display: none !important;
+}
+
 body {
   min-height: 100vh;
   display: flex;
