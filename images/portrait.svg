@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Силует героя в каптурі">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#3a2c20"/>
+      <stop offset="1" stop-color="#14100c"/>
+    </radialGradient>
+    <linearGradient id="cloak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b23a36"/>
+      <stop offset="1" stop-color="#5e1717"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#bg)"/>
+  <path d="M60 16 C34 16 26 44 28 64 C22 78 18 96 14 120 L106 120 C102 96 98 78 92 64 C94 44 86 16 60 16 Z" fill="url(#cloak)"/>
+  <path d="M60 16 C50 30 48 44 50 56 L60 50 L70 56 C72 44 70 30 60 16 Z" fill="#7a2222" opacity="0.6"/>
+  <ellipse cx="60" cy="64" rx="16" ry="20" fill="#0e0b08"/>
+  <circle cx="54" cy="61" r="2.2" fill="#f0cd75"/>
+  <circle cx="66" cy="61" r="2.2" fill="#f0cd75"/>
+  <path d="M40 104 L60 92 L80 104" fill="none" stroke="#d6aa48" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="60" cy="92" r="3.5" fill="#d6aa48"/>
+</svg>
