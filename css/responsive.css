@@ -1,0 +1,200 @@
+/* =====================================================================
+   ЛР3: Адаптивна верстка. Медіа-запити.
+   Брейкпоінти:
+     • Десктоп   ≥ 1024px  — базові стилі з style.css
+     • Великий десктоп ≥ 1440px
+     • Планшет   768px – 1023px
+     • Смартфон  < 768px
+   Логічні оператори: and, «,» (або), not, only
+   ===================================================================== */
+
+/* ---------- Великий десктоп ---------- */
+@media (min-width: 1440px) {
+  :root { --container: 80rem; }
+  body { font-size: 1.125rem; }
+}
+
+/* ---------- Планшет і смартфон: бургер-меню (and) ---------- */
+@media (max-width: 1023.98px) {
+  .burger { display: flex; }
+
+  .nav {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+    width: min(85vw, 22rem);
+    height: calc(100dvh - var(--header-h));
+    padding: 1.5rem;
+    overflow-y: auto;
+    background: var(--ink-2);
+    border-left: 1px solid var(--line);
+    box-shadow: -1rem 0 2rem rgb(0 0 0 / 0.5);
+    /* плавне відкриття меню */
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.35s ease, visibility 0.35s ease;
+  }
+
+  .nav.is-open {
+    transform: none;
+    visibility: visible;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav__list > li > a {
+    display: block;
+    padding: 0.9rem 0;
+    font-size: 1.15rem;
+    border-bottom: 1px solid rgb(214 170 72 / 0.15);
+  }
+
+  .nav__list > li > a::after { display: none; }
+
+  .auth-slot { flex-wrap: wrap; }
+
+  .creator,
+  .dice { grid-template-columns: 1fr; }
+
+  .sheet { position: static; }
+
+  .layout-side { grid-template-columns: 1fr; }
+
+  .toc { position: static; }
+}
+
+/* ---------- Планшет (and — діапазон ширин) ---------- */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hero__inner {
+    grid-template-columns: 1fr 0.7fr;
+    gap: 2rem;
+    min-height: auto;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 2.5rem;
+  }
+
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .creator { grid-template-columns: 1.2fr 1fr; }
+  .sheet { position: sticky; }
+
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+  .footer__about { grid-column: 1 / -1; }
+}
+
+/* ---------- Смартфон ---------- */
+@media (max-width: 767.98px) {
+  :root { --header-h: 4rem; }
+
+  body { font-size: 1rem; }
+
+  .logo { font-size: 1.35rem; }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    min-height: auto;
+    padding-block: 2rem 1rem;
+    text-align: center;
+  }
+
+  .hero__art { order: -1; }
+  .hero__die { width: 10rem; }
+  .hero__lead { margin-inline: auto; }
+
+  .hero__actions,
+  .hero__stats { justify-content: center; }
+
+  .hero__stats { gap: 1.5rem; }
+
+  .steps {
+    grid-template-columns: 1fr;
+    row-gap: 2.25rem;
+  }
+
+  .card-grid { grid-template-columns: 1fr; }
+
+  .form__row,
+  .dice__controls { grid-template-columns: 1fr; }
+
+  .abilities-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .conditions { grid-template-columns: 1fr; }
+
+  .modal__dialog { padding: 1.5rem 1.25rem; }
+
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; }
+}
+
+/* ---------- Дуже вузькі екрани (оператор «,» = або) ---------- */
+@media (max-width: 380px), (max-height: 420px) and (max-width: 767.98px) {
+  .logo__text span { display: none; }
+  .abilities-grid { grid-template-columns: repeat(2, 1fr); }
+  .sheet__vitals { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Альбомна орієнтація телефона/планшета ---------- */
+@media (max-width: 1023.98px) and (orientation: landscape) and (max-height: 520px) {
+  .hero__inner {
+    grid-template-columns: 1fr auto;
+    text-align: left;
+  }
+
+  .hero__art { order: 0; }
+  .hero__die { width: 8rem; }
+
+  .hero__actions,
+  .hero__stats { justify-content: flex-start; }
+}
+
+/* ---------- not: на сенсорних пристроях без hover вимикаємо «підйом» карток ---------- */
+@media not all and (hover: hover) {
+  .class-card:hover,
+  .steps li:hover,
+  .die-btn:hover { transform: none; }
+}
+
+/* ---------- Користувач просить менше анімацій ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- only: версія для друку ---------- */
+@media only print {
+  .site-header,
+  .site-footer,
+  .to-top,
+  .modal,
+  #dice,
+  .form__actions { display: none !important; }
+
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  h1, h2, h3 { color: #000; }
+}

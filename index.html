@@ -1,179 +1,484 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Звіти з лабораторних робіт</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            position: relative;
-        }
-        .student-photo {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 100px;
-            height: 120px;
-            border: 1px solid black;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        /* Налаштування самої рамки */
-        .student-photo {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 120px;    /* Задаєте потрібну ширину рамки */
-            height: 150px;   /* Задаєте потрібну висоту рамки */
-            border: 1px solid black; /* Чорна рамка */
-            overflow: hidden; /* ВАЖЛИВО: ховає все, що вилізе за межі рамки */
-        }
-
-        /* Налаштування картинки всередині рамки */
-        .student-photo img {
-            width: 100%;     /* Картинка займає 100% ширини рамки */
-            height: 100%;    /* Картинка займає 100% висоти рамки */
-            object-fit: cover; /* Заповнює рамку без спотворення пропорцій */
-            object-position: center top; /* Центрує фото, фокус на верхню частину (обличчя) */
-        }
-        .top-nav {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .top-nav button {
-            padding: 10px 15px;
-            border-radius: 10px;
-            border: 1px solid black;
-            background-color: white;
-            cursor: pointer;
-        }
-        .top-nav button.active {
-            background-color: yellow;
-            font-weight: bold;
-        }
-        .main-container {
-            display: flex;
-            gap: 20px;
-        }
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            width: 250px;
-            gap: 15px;
-        }
-        .sidebar button {
-            padding: 15px;
-            border-radius: 20px;
-            border: 1px solid black;
-            background-color: white;
-            cursor: pointer;
-            text-align: center;
-            font-weight: bold;
-        }
-        .content-area {
-            flex-grow: 1;
-            border: 1px solid black;
-            min-height: 500px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px; 
-            font-weight: bold;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="D20 Хроніки — цифровий помічник гравця Dungeons &amp; Dragons (правила 2024 року): класи, кидки кубиків, створення персонажа та довідник.">
+  <title>D20 Хроніки — помічник гравця D&amp;D 2024</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&amp;family=Cormorant+SC:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
 <body>
 
-    <div class="header">
-        <h2>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ</h2>
-        <h3>З ДИСЦИПЛІНИ «WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND РОЗРОБКИ»</h3>
-        <p>Виконав : Студент групи ІО-45 Карпець Мирослав</p>
-        
-        <div class="student-photo">
-          <img src="photo_2026-10-15_12-04-16.jpg" alt="Фото студента">
-        </div>
-    </div>
+  <!-- ================= ШАПКА: логотип + навігація ================= -->
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="D20 Хроніки — на головну">
+        <img src="images/logo.svg" alt="" width="40" height="40">
+        <span class="logo__text">D20 <span>Хроніки</span></span>
+      </a>
 
-    <div class="top-nav">
-        <button class="active">Лабораторна<br>робота №1</button>
-        <button>Лабораторна<br>робота №2</button>
-        <button>Лабораторна<br>робота №3</button>
-        <button>Лабораторна<br>робота №4</button>
-        <button>Лабораторна<br>робота №5</button>
-        <button>Лабораторна<br>робота №6</button>
-        <button>Лабораторна<br>робота №7</button>
-        <button>Лабораторна<br>робота №8</button>
-        <button>Лабораторна<br>робота №9</button>
-    </div>
+      <button class="burger" id="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
 
-    <div class="main-container">
-        <div class="sidebar">
-            <button>Тема Мета Місце<br>розташування сайту, звіту</button>
-            <button>Опис предметного середовища.<br>Опис бізнес-логіки</button>
-            <button>Структура документа</button>
-            <button>HTML-код ТАБЛИЦІ</button>
-            <button>HTML-код ЗОБРАЖЕННЯ</button>
-            <button>HTML-код ФОРМИ</button>
-            <button>HTML-код</button>
-            <button>Головна сторінка WEB-застосунку</button>
-            <button>Код головної сторінки WEB-<br>застосунку</button>
-            <button>ВИСНОВКИ</button>
-        </div>
-
-        <div class="content-area">
-    
-    <!-- СЕКЦІЯ 1: Тема, Мета, Місце розташування -->
-    <div id="section-tema-meta" style="padding: 20px;">
-        <h2>Тема Лабораторної Роботи №1</h2>
-        <p>Теги та атрибути HTML-документа. Структурна розмітка. GIT. GITHUB. Робота з репозиторіями. Опис логіки власного WEB-застосунку.</p>
-
-        <h2>Мета Лабораторної Роботи №1</h2>
-        <p>Набути практичних навичок роботи з репозиторіями та HTML-документами, освоїти принципи структурної розмітки. Створити шаблон звітного HTML-документа для відображення результатів роботи всіх лабораторних робіт.</p>
-
-        <h2>Місце розташування:</h2>
-        <ul>
-            <li><b>Власний WEB-застосунок:</b> 
-                <a href="https://github.com/karpetsmyroslav-arch/IO-45_appWEB-KarpetsMyroslav-FIOT-2026" target="_blank">Репозиторій</a> | 
-                <a href="https://karpetsmyroslav-arch.github.io/IO-45_appWEB-KarpetsMyroslav-FIOT-2026/" target="_blank">Жива сторінка</a>
-            </li>
-            <li><b>Звітний HTML-документ:</b> 
-                <a href="https://github.com/karpetsmyroslav-arch/IO-45_appRECORD-KarpetsMyroslav-FIOT-2026" target="_blank">Репозиторій</a> | 
-                <a href="https://karpetsmyroslav-arch.github.io/IO-45_appRECORD-KarpetsMyroslav-FIOT-2026/" target="_blank">Жива сторінка</a>
-            </li>
-            <li><b>Самостійні роботи:</b> 
-                <a href="https://github.com/karpetsmyroslav-arch/IO-45_appINDEPENDENT-KarpetsMyroslav-FIOT-2026" target="_blank">Репозиторій</a> | 
-                <a href="https://karpetsmyroslav-arch.github.io/IO-45_INDEPENDENT-KarpetsMyroslav-FIOT-2026/" target="_blank">Жива сторінка</a>
-            </li>
+      <nav class="nav" id="main-nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          <li><a href="#classes">Класи</a></li>
+          <li><a href="#abilities">Характеристики</a></li>
+          <li><a href="#dice">Кубики</a></li>
+          <li><a href="#creator">Створити героя</a></li>
+          <li><a href="pages/compendium.html">Довідник</a></li>
+          <li><a href="pages/description.html">Про застосунок</a></li>
         </ul>
+        <div class="auth-slot" id="auth-slot">
+          <button type="button" class="btn btn--ghost btn--small" data-open-auth="login">Увійти</button>
+        </div>
+      </nav>
     </div>
+  </header>
 
-    <!-- СЕКЦІЯ 2: Опис предметного середовища (ПРИКЛАД) -->
-    <!-- Щоб її побачити, тимчасово закоментуй або видали Секцію 1, або додай прокрутку -->
-    <div id="section-description" style="padding: 20px; display: none;">
-        <h2>Опис предметного середовища</h2>
-        <p>Для виконання роботи було обрано розробку WEB-застосунку для <b>платформи стрімінгового відео</b>. Застосунок дозволяє користувачам переглядати каталог фільмів, сортувати їх за жанрами, керувати підписками та відслідковувати історію своїх переглядів.</p>
-        
-        <h2>Опис бізнес-логіки (Функціонал)</h2>
-        <ul>
-            <li><b>Реєстрація та авторизація:</b> Користувач може створити акаунт та обрати рівень підписки.</li>
-            <li><b>Каталог контенту:</b> Відображення списку доступних фільмів та серіалів з постерами, рейтингами та описом (реалізується за допомогою таблиць та зображень).</li>
-            <li><b>Історія переглядів:</b> Збереження інформації про те, які фільми вже переглянув користувач.</li>
-            <li><b>Форма пошуку:</b> Можливість знайти фільм за назвою або відфільтрувати за жанром.</li>
+  <main>
+
+    <!-- ================= ГОЛОВНИЙ БАНЕР ================= -->
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div>
+          <p class="eyebrow">Dungeons &amp; Dragons · правила 2024 року</p>
+          <h1 id="hero-title">Твоя пригода починається з&nbsp;кидка d20</h1>
+          <p class="hero__lead">
+            Цифровий помічник гравця: обирай клас, розподіляй характеристики,
+            кидай кубики та зберігай власних героїв — усе в одному місці, без паперових аркушів.
+          </p>
+          <div class="hero__actions">
+            <a href="#creator" class="btn btn--primary">Створити героя</a>
+            <a href="#dice" class="btn btn--ghost">Кинути кубики</a>
+          </div>
+          <ul class="hero__stats">
+            <li><strong>8</strong> класів</li>
+            <li><strong>10</strong> видів</li>
+            <li><strong>16</strong> передісторій</li>
+            <li><strong>7</strong> видів кубиків</li>
+          </ul>
+        </div>
+        <div class="hero__art">
+          <img class="hero__die" src="images/logo.svg" alt="Двадцятигранний кубик d20" width="352" height="352">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ЯК ПОЧАТИ — нумерований список ================= -->
+    <section class="section section--alt reveal" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Перша сесія</span>
+          <h2 id="how-title">Як почати гру</h2>
+          <p>Чотири кроки створення персонажа за Книгою гравця 2024 року.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Оберіть клас</h3>
+            <p>Клас визначає роль у загоні: битися в перших лавах, чаклувати чи лікувати. <a href="#classes">Переглянути класи</a>.</p>
+          </li>
+          <li>
+            <h3>Визначте походження</h3>
+            <p>Передісторія дає бонуси до трьох характеристик і рису походження, а вид — особливі вміння: темнозір, опори, подих дракона.</p>
+          </li>
+          <li>
+            <h3>Розподіліть характеристики</h3>
+            <p>Стандартний набір або 4d6 для кожної з шести <a href="#abilities">характеристик</a>, потім — бонуси передісторії +2/+1 чи +1/+1/+1.</p>
+          </li>
+          <li>
+            <h3>Збережіть героя</h3>
+            <p>Аркуш розраховується автоматично: хіти, клас захисту, ініціатива, швидкість і бонус майстерності.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= КЛАСИ — картки (генеруються з масиву об'єктів) ================= -->
+    <section class="section reveal" id="classes" aria-labelledby="classes-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Обери свій шлях</span>
+          <h2 id="classes-title">Класи персонажів</h2>
+          <p>Кожен клас має власну кістку хітів, ключову характеристику та стиль гри.</p>
+        </div>
+
+        <div class="filters" id="class-filters" role="group" aria-label="Фільтр класів за роллю">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Усі</button>
+          <button type="button" class="filter-btn" data-filter="martial" aria-pressed="false">Бійці</button>
+          <button type="button" class="filter-btn" data-filter="arcane" aria-pressed="false">Тайна магія</button>
+          <button type="button" class="filter-btn" data-filter="divine" aria-pressed="false">Божественна сила</button>
+        </div>
+
+        <div class="card-grid" id="class-grid" aria-live="polite">
+          <noscript><p>Увімкніть JavaScript, щоб переглянути картки класів.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ХАРАКТЕРИСТИКИ — таблиці ================= -->
+    <section class="section section--alt reveal" id="abilities" aria-labelledby="abilities-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Основа механіки</span>
+          <h2 id="abilities-title">Шість характеристик героя</h2>
+          <p>Кожен D20-тест — перевірка характеристики, кидок атаки чи рятівний кидок — це d20 плюс модифікатор характеристики.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Характеристики та навички</caption>
+            <thead>
+              <tr>
+                <th scope="col">Характеристика</th>
+                <th scope="col">Скорочення</th>
+                <th scope="col">Що визначає</th>
+                <th scope="col">Приклади навичок</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Сила</th>
+                <td><span class="badge">СИЛ</span></td>
+                <td>Фізична міць, атаки зброєю ближнього бою</td>
+                <td>Атлетика</td>
+              </tr>
+              <tr>
+                <th scope="row">Спритність</th>
+                <td><span class="badge">СПР</span></td>
+                <td>Рефлекси, рівновага, клас захисту, ініціатива</td>
+                <td>Акробатика, Непомітність, Спритність рук</td>
+              </tr>
+              <tr>
+                <th scope="row">Статура</th>
+                <td><span class="badge">СТА</span></td>
+                <td>Здоров’я та витривалість, кількість хітів</td>
+                <td>— (рятівні кидки та концентрація)</td>
+              </tr>
+              <tr>
+                <th scope="row">Інтелект</th>
+                <td><span class="badge">ІНТ</span></td>
+                <td>Пам’ять і логіка; магія чарівників</td>
+                <td>Магія, Історія, Розслідування</td>
+              </tr>
+              <tr>
+                <th scope="row">Мудрість</th>
+                <td><span class="badge">МУД</span></td>
+                <td>Уважність та інтуїція; магія жерців і слідопитів</td>
+                <td>Сприйняття, Проникливість, Виживання</td>
+              </tr>
+              <tr>
+                <th scope="row">Харизма</th>
+                <td><span class="badge">ХАР</span></td>
+                <td>Сила особистості; магія чорнокнижників і паладинів</td>
+                <td>Переконання, Обман, Залякування</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4">Модифікатор = (значення − 10) ÷ 2, з округленням униз.</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table--compact">
+            <caption>Значення характеристики та модифікатор</caption>
+            <thead>
+              <tr>
+                <th scope="row">Значення</th>
+                <th scope="col">1</th>
+                <th scope="col">2–3</th>
+                <th scope="col">4–5</th>
+                <th scope="col">6–7</th>
+                <th scope="col">8–9</th>
+                <th scope="col">10–11</th>
+                <th scope="col">12–13</th>
+                <th scope="col">14–15</th>
+                <th scope="col">16–17</th>
+                <th scope="col">18–19</th>
+                <th scope="col">20</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Модифікатор</th>
+                <td class="mod-neg">−5</td>
+                <td class="mod-neg">−4</td>
+                <td class="mod-neg">−3</td>
+                <td class="mod-neg">−2</td>
+                <td class="mod-neg">−1</td>
+                <td>0</td>
+                <td class="mod-pos">+1</td>
+                <td class="mod-pos">+2</td>
+                <td class="mod-pos">+3</td>
+                <td class="mod-pos">+4</td>
+                <td class="mod-pos">+5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= КУБИКИ ================= -->
+    <section class="section reveal" id="dice" aria-labelledby="dice-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Доля в твоїх руках</span>
+          <h2 id="dice-title">Кидок кубиків</h2>
+          <p>Оберіть кількість кубиків і модифікатор, а потім натисніть на потрібний кубик.</p>
+        </div>
+
+        <div class="dice">
+          <div class="panel">
+            <h3>Набір кубиків</h3>
+            <div class="dice__buttons" id="dice-buttons"></div>
+            <div class="dice__controls">
+              <div class="field">
+                <label for="dice-count">Кількість</label>
+                <input type="number" id="dice-count" min="1" max="20" value="1" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="dice-mod">Модифікатор</label>
+                <input type="number" id="dice-mod" min="-20" max="20" value="0" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="dice-mode">Режим d20</label>
+                <select id="dice-mode">
+                  <option value="normal">Звичайний</option>
+                  <option value="advantage">Перевага</option>
+                  <option value="disadvantage">Завада</option>
+                </select>
+              </div>
+            </div>
+            <p class="note">Перевага та завада діють лише для d20: кидаються два кубики, і береться більший або менший результат. За правилами 2024 року натуральна 20 автоматично успішна лише для кидка атаки (критичне влучання).</p>
+          </div>
+
+          <div class="panel">
+            <div class="result">
+              <div>
+                <p class="result__value" id="dice-value" aria-hidden="true">20</p>
+                <p class="result__detail" id="dice-detail" aria-live="polite">Натисніть на кубик, щоб кинути.</p>
+              </div>
+            </div>
+            <div class="history-head">
+              <h3>Історія кидків</h3>
+              <button type="button" class="btn btn--ghost btn--small" id="dice-clear">Очистити</button>
+            </div>
+            <ul class="history" id="dice-history"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= КОНСТРУКТОР ГЕРОЯ — форма ================= -->
+    <section class="section section--alt reveal" id="creator" aria-labelledby="creator-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Аркуш персонажа</span>
+          <h2 id="creator-title">Створити героя</h2>
+          <p>Заповніть форму — аркуш праворуч оновлюється одразу. Поля із <span class="req">*</span> обов’язкові.</p>
+        </div>
+
+        <div class="creator">
+          <form class="form panel" id="hero-form" novalidate>
+            <div class="field">
+              <label for="hero-name">Ім’я героя <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="hero-name" name="name" placeholder="Наприклад, Тордек Залізний Щит" autocomplete="off" maxlength="30" required aria-describedby="hero-name-error">
+              <p class="field__error" id="hero-name-error"></p>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label for="hero-class">Клас <span class="req" aria-hidden="true">*</span></label>
+                <select id="hero-class" name="class" required></select>
+              </div>
+              <div class="field">
+                <label for="hero-level">Рівень <span class="req" aria-hidden="true">*</span></label>
+                <input type="number" id="hero-level" name="level" min="1" max="20" value="1" inputmode="numeric" required aria-describedby="hero-level-error">
+                <p class="field__error" id="hero-level-error"></p>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Походження <span class="req" aria-hidden="true">*</span></legend>
+              <div class="form__row">
+                <div class="field">
+                  <label for="hero-background">Передісторія</label>
+                  <select id="hero-background" name="background" required></select>
+                </div>
+                <div class="field">
+                  <label for="hero-species">Вид</label>
+                  <select id="hero-species" name="species" required></select>
+                </div>
+              </div>
+              <div class="form__row bonus-row">
+                <div class="field">
+                  <label for="bonus-mode">Бонуси передісторії</label>
+                  <select id="bonus-mode" name="bonusMode">
+                    <option value="split">+2 та +1</option>
+                    <option value="even">+1 до всіх трьох</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bonus-two">+2 до</label>
+                  <select id="bonus-two" name="bonusTwo"></select>
+                </div>
+                <div class="field">
+                  <label for="bonus-one">+1 до</label>
+                  <select id="bonus-one" name="bonusOne" aria-describedby="bonus-error"></select>
+                </div>
+              </div>
+              <p class="field__error" id="bonus-error"></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="hero-alignment">Світогляд</label>
+              <select id="hero-alignment" name="alignment"></select>
+            </div>
+
+            <fieldset class="field">
+              <legend>Характеристики <span class="req" aria-hidden="true">*</span></legend>
+              <div class="radio-group">
+                <label class="check"><input type="radio" name="method" value="standard" checked> Стандартний набір</label>
+                <label class="check"><input type="radio" name="method" value="roll"> Кидок 4d6</label>
+              </div>
+              <div class="abilities-grid">
+                <div class="field">
+                  <label for="ab-str">СИЛ</label>
+                  <input type="number" id="ab-str" name="str" min="3" max="18" required aria-describedby="abilities-error">
+                </div>
+                <div class="field">
+                  <label for="ab-dex">СПР</label>
+                  <input type="number" id="ab-dex" name="dex" min="3" max="18" required aria-describedby="abilities-error">
+                </div>
+                <div class="field">
+                  <label for="ab-con">СТА</label>
+                  <input type="number" id="ab-con" name="con" min="3" max="18" required aria-describedby="abilities-error">
+                </div>
+                <div class="field">
+                  <label for="ab-int">ІНТ</label>
+                  <input type="number" id="ab-int" name="int" min="3" max="18" required aria-describedby="abilities-error">
+                </div>
+                <div class="field">
+                  <label for="ab-wis">МУД</label>
+                  <input type="number" id="ab-wis" name="wis" min="3" max="18" required aria-describedby="abilities-error">
+                </div>
+                <div class="field">
+                  <label for="ab-cha">ХАР</label>
+                  <input type="number" id="ab-cha" name="cha" min="3" max="18" required aria-describedby="abilities-error">
+                </div>
+              </div>
+              <p class="field__error" id="abilities-error"></p>
+              <button type="button" class="btn btn--ghost btn--small" id="roll-abilities">Кинути 4d6 для всіх</button>
+            </fieldset>
+
+            <div class="field">
+              <label for="hero-story">Передісторія</label>
+              <textarea id="hero-story" name="story" rows="4" maxlength="600" placeholder="Звідки родом ваш герой і що змусило його вирушити в дорогу?"></textarea>
+            </div>
+
+            <div class="form__actions">
+              <button type="submit" class="btn btn--primary">Зберегти героя</button>
+              <button type="reset" class="btn btn--ghost">Очистити форму</button>
+            </div>
+            <p class="form-status" id="hero-form-status" role="status"></p>
+          </form>
+
+          <aside class="sheet" aria-labelledby="sheet-name">
+            <div class="sheet__top">
+              <img class="sheet__portrait" src="images/portrait.svg" alt="Портрет героя" width="88" height="88">
+              <div>
+                <h3 id="sheet-name">Безіменний герой</h3>
+                <p class="sheet__sub" id="sheet-sub">Людина · Варвар · 1 рівень</p>
+              </div>
+            </div>
+            <p class="sheet__origin" id="sheet-origin"></p>
+            <ul class="sheet__vitals">
+              <li><span>Хіти</span><strong id="sheet-hp">—</strong></li>
+              <li><span>Клас захисту</span><strong id="sheet-ac">—</strong></li>
+              <li><span>Ініціатива</span><strong id="sheet-init">—</strong></li>
+              <li><span>Майстерність</span><strong id="sheet-prof">—</strong></li>
+            </ul>
+            <ul class="sheet__stats" id="sheet-stats"></ul>
+            <p class="sheet__trait"><b>Риси виду:</b> <span id="sheet-trait"></span></p>
+            <p class="note">Значення вже враховують бонуси передісторії (максимум 20). Клас захисту — без обладунків.</p>
+          </aside>
+        </div>
+
+        <div class="heroes">
+          <h3>Мій загін</h3>
+          <p class="note" id="heroes-empty">Тут з’являться збережені герої.</p>
+          <ul class="heroes-list" id="heroes-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ПОСИЛАННЯ НА ОПИС ================= -->
+    <section class="section reveal" aria-labelledby="about-title">
+      <div class="container section__head">
+        <span class="eyebrow">Про проєкт</span>
+        <h2 id="about-title">Як влаштовано застосунок</h2>
+        <p>Опис предметної галузі, сценарій бізнес-логіки, функціональні та нефункціональні вимоги зібрано на окремій сторінці.</p>
+        <p style="margin-top:1.5rem"><a class="btn btn--ghost" href="pages/description.html">Опис предметної галузі та бізнес-логіки</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= ПІДВАЛ ================= -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__about">
+        <a href="index.html" class="logo">
+          <img src="images/logo.svg" alt="" width="40" height="40">
+          <span class="logo__text">D20 <span>Хроніки</span></span>
+        </a>
+        <p>Цифровий помічник гравця настільної рольової гри Dungeons &amp; Dragons за правилами 2024 року: класи, кидки кубиків, створення персонажа та довідник правил.</p>
+      </div>
+
+      <nav aria-label="Розділи сайту">
+        <h2 class="footer__title">Розділи</h2>
+        <ul class="footer__list">
+          <li><a href="#classes">Класи</a></li>
+          <li><a href="#dice">Кубики</a></li>
+          <li><a href="#creator">Створити героя</a></li>
+          <li><a href="pages/compendium.html">Довідник</a></li>
+          <li><a href="pages/description.html">Про застосунок</a></li>
         </ul>
-    </div>
+      </nav>
 
-</div>
+      <div>
+        <h2 class="footer__title">Проєкт</h2>
+        <address class="footer__contacts">
+          Карпець Мирослав, група ІО-45<br>
+          КПІ ім. Ігоря Сікорського, ФІОТ
+        </address>
+        <ul class="footer__list">
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appWEB-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Репозиторій WEB-застосунку</a></li>
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appRECORD-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Звітний HTML-документ</a></li>
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appINDEPENDENT-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Самостійні роботи</a></li>
+        </ul>
+      </div>
     </div>
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> D20 Хроніки. Навчальний проєкт.</p>
+      <p>Dungeons &amp; Dragons — торгова марка Wizards of the Coast. Сайт не є офіційним.</p>
+    </div>
+  </footer>
 
 </body>
 </html>

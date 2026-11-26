@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Опис предметної галузі, бізнес-логіки та вимог до WEB-застосунку D20 Хроніки.">
+  <title>Про застосунок — D20 Хроніки</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&amp;family=Cormorant+SC:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="../index.html" class="logo" aria-label="D20 Хроніки — на головну">
+        <img src="../images/logo.svg" alt="" width="40" height="40">
+        <span class="logo__text">D20 <span>Хроніки</span></span>
+      </a>
+
+      <button class="burger" id="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="main-nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          <li><a href="../index.html#classes">Класи</a></li>
+          <li><a href="../index.html#abilities">Характеристики</a></li>
+          <li><a href="../index.html#dice">Кубики</a></li>
+          <li><a href="../index.html#creator">Створити героя</a></li>
+          <li><a href="compendium.html">Довідник</a></li>
+          <li><a href="description.html" aria-current="page">Про застосунок</a></li>
+        </ul>
+        <div class="auth-slot" id="auth-slot">
+          <button type="button" class="btn btn--ghost btn--small" data-open-auth="login">Увійти</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <ol class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+        <li><a href="../index.html">Головна</a></li>
+        <li aria-current="page">Про застосунок</li>
+      </ol>
+      <h1>Опис предметної галузі та бізнес-логіки</h1>
+      <p>WEB-застосунок «D20 Хроніки» — цифровий помічник гравця настільної рольової гри Dungeons &amp; Dragons за правилами 2024 року.</p>
+    </section>
+
+    <div class="container layout-side section" style="padding-top:1rem">
+      <nav class="toc panel" aria-labelledby="toc-title">
+        <h2 id="toc-title">Зміст</h2>
+        <ol>
+          <li><a href="#domain">Предметна галузь</a></li>
+          <li><a href="#logic">Бізнес-логіка</a></li>
+          <li><a href="#actors">Ролі користувачів</a></li>
+          <li><a href="#functional">Функціональні вимоги</a></li>
+          <li><a href="#nonfunctional">Нефункціональні вимоги</a></li>
+          <li><a href="#structure">Файлова структура</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+
+        <section id="domain" class="reveal" aria-labelledby="domain-title">
+          <h2 id="domain-title">1. Опис предметної галузі</h2>
+          <p>
+            Предметною галуззю є настільні рольові ігри, зокрема <b>Dungeons &amp; Dragons</b> за оновленими
+            правилами 2024 року (Книга гравця 2024, <span lang="en">Player’s Handbook 2024</span>).
+            У такій грі кілька гравців керують вигаданими героями, а ведучий (Майстер підземель) описує світ
+            і вирішує наслідки їхніх дій. Результат більшості дій визначається кидком двадцятигранного кубика (d20)
+            з додаванням модифікаторів характеристик героя.
+          </p>
+          <p>
+            Кожен персонаж описується <em>аркушем персонажа</em>: ім’я, клас, рівень, походження (передісторія та вид),
+            шість характеристик (Сила, Спритність, Статура, Інтелект, Мудрість, Харизма) та похідні параметри — хіти,
+            клас захисту, ініціатива, швидкість, бонус майстерності. Паперовий аркуш потребує ручних обчислень,
+            легко губиться та незручний для новачків.
+          </p>
+          <p>
+            Порівняно з правилами 2014 року редакція 2024 року змінила створення персонажа: «раси» стали
+            <em>видами</em> й більше не дають бонусів до характеристик — бонуси +2/+1 або +1/+1/+1 та
+            <em>рису походження</em> дає <em>передісторія</em>. Також з’явилася майстерність зброї, підкласи
+            обираються на 3-му рівні, а лікувальні заклинання посилено.
+          </p>
+          <p>
+            WEB-застосунок «D20 Хроніки» автоматизує цю роботу: він містить довідкову інформацію про класи,
+            характеристики, заклинання та зброю, симулятор кидків кубиків і конструктор героя, який сам розраховує
+            параметри персонажа та зберігає створених героїв у браузері користувача.
+          </p>
+        </section>
+
+        <section id="logic" class="reveal" aria-labelledby="logic-title">
+          <h2 id="logic-title">2. Бізнес-логіка (сценарій використання)</h2>
+          <ol class="scenario">
+            <li>Користувач відкриває головну сторінку.
+              <ol>
+                <li>Бачить банер із призначенням застосунку та кнопками швидкого переходу.</li>
+                <li>Ознайомлюється з покроковою інструкцією «Як почати гру».</li>
+              </ol>
+            </li>
+            <li>Користувач переглядає класи.
+              <ol>
+                <li>Система формує картки класів із масиву даних.</li>
+                <li>Користувач фільтрує класи за роллю: бійці, тайна магія, божественна сила.</li>
+              </ol>
+            </li>
+            <li>Користувач вивчає таблиці характеристик і модифікаторів.</li>
+            <li>Користувач кидає кубики.
+              <ol>
+                <li>Обирає кількість кубиків, модифікатор і режим (перевага / завада для d20).</li>
+                <li>Система генерує випадкові значення, показує суму, критичний успіх або провал.</li>
+                <li>Останні 10 кидків зберігаються в історії.</li>
+              </ol>
+            </li>
+            <li>Користувач створює героя.
+              <ol>
+                <li>Вводить ім’я, обирає клас і рівень.</li>
+                <li>Обирає походження: передісторію (16 варіантів) і вид (10 варіантів).</li>
+                <li>Розподіляє характеристики: стандартним набором (автоматично під клас) або кидком 4d6.</li>
+                <li>Обирає бонуси передісторії: +2 і +1 до двох із трьох її характеристик або +1 до всіх трьох.</li>
+                <li>Система в реальному часі перераховує аркуш: характеристики (не більше 20), хіти з урахуванням
+                  вмінь виду та риси походження, клас захисту, ініціативу, швидкість.</li>
+                <li>Після натискання «Зберегти героя» дані перевіряються; за наявності помилок поля підсвічуються.</li>
+                <li>Коректний герой додається до списку «Мій загін»; його можна видалити.</li>
+              </ol>
+            </li>
+            <li>Користувач реєструється або входить в акаунт.
+              <ol>
+                <li>У модальному вікні заповнює форму з обов’язковими полями.</li>
+                <li>Система перевіряє формат пошти, довжину та склад пароля, збіг паролів і згоду з правилами.</li>
+                <li>Після успішного входу в шапці відображається ім’я гравця та кнопка «Вийти».</li>
+              </ol>
+            </li>
+            <li>Користувач відкриває довідник: шукає заклинання за назвою чи рівнем, переглядає зброю, підкласи та стани.</li>
+          </ol>
+        </section>
+
+        <section id="actors" class="reveal" aria-labelledby="actors-title">
+          <h2 id="actors-title">3. Ролі користувачів</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Можливості ролей</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Можливість</th>
+                  <th scope="col">Гість</th>
+                  <th scope="col">Зареєстрований гравець</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Перегляд класів, таблиць і довідника</th><td>Так</td><td>Так</td></tr>
+                <tr><th scope="row">Кидки кубиків та історія</th><td>Так</td><td>Так</td></tr>
+                <tr><th scope="row">Створення та збереження героїв</th><td>Так</td><td>Так</td></tr>
+                <tr><th scope="row">Персональне привітання та вихід з акаунта</th><td>Ні</td><td>Так</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="3">Дані зберігаються у localStorage браузера; серверна частина буде додана в наступних роботах.</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <section id="functional" class="reveal" aria-labelledby="functional-title">
+          <h2 id="functional-title">4. Функціональні вимоги</h2>
+          <ul class="req-list">
+            <li><span class="badge">ФВ-1</span> Відображення карток класів, сформованих із масиву об’єктів, з фільтрацією за роллю.</li>
+            <li><span class="badge">ФВ-2</span> Таблиці характеристик, модифікаторів, заклинань і зброї.</li>
+            <li><span class="badge">ФВ-3</span> Симулятор кубиків d4, d6, d8, d10, d12, d20, d100 з кількістю, модифікатором, перевагою та завадою.</li>
+            <li><span class="badge">ФВ-4</span> Форма створення героя з автоматичним розрахунком хітів, класу захисту, ініціативи та бонусу майстерності.</li>
+            <li><span class="badge">ФВ-5</span> Валідація форм: обов’язкові поля, діапазони чисел, різні характеристики для бонусів +2/+1, формат імені та електронної пошти, складність і збіг паролів.</li>
+            <li><span class="badge">ФВ-8</span> Відповідність правилам D&amp;D 2024 року: види, передісторії з рисами походження, майстерність зброї, оновлені заклинання та стани.</li>
+            <li><span class="badge">ФВ-6</span> Збереження та видалення героїв; реєстрація, вхід і вихід користувача.</li>
+            <li><span class="badge">ФВ-7</span> Пошук заклинань за текстом і фільтр за рівнем.</li>
+          </ul>
+        </section>
+
+        <section id="nonfunctional" class="reveal" aria-labelledby="nonfunctional-title">
+          <h2 id="nonfunctional-title">5. Нефункціональні вимоги</h2>
+          <ul class="req-list">
+            <li><span class="badge">НФВ-1</span> Адаптивність: коректне відображення на десктопі (≥ 1024 px), планшеті (768–1023 px) і смартфоні (&lt; 768 px); бургер-меню на малих екранах.</li>
+            <li><span class="badge">НФВ-2</span> Відносні одиниці (rem, em, %, vw, vh) для масштабованості інтерфейсу.</li>
+            <li><span class="badge">НФВ-3</span> Доступність: семантична розмітка, підписи полів, видимий фокус, керування з клавіатури, повага до налаштування «менше анімацій».</li>
+            <li><span class="badge">НФВ-4</span> Швидкодія: статичні файли без фреймворків, векторна графіка SVG.</li>
+            <li><span class="badge">НФВ-5</span> Підтримка сучасних браузерів (Chrome, Firefox, Edge, Safari).</li>
+            <li><span class="badge">НФВ-6</span> Логічна файлова структура: HTML, стилі, скрипти та зображення зберігаються окремо.</li>
+          </ul>
+        </section>
+
+        <section id="structure" class="reveal" aria-labelledby="structure-title">
+          <h2 id="structure-title">6. Файлова структура</h2>
+<pre class="code-tree"><code>IO-45_appWEB-KarpetsMyroslav-FIOT-2026/
+├── index.html              — головна сторінка
+├── pages/
+│   ├── compendium.html     — довідник (заклинання, зброя, підкласи, стани)
+│   └── description.html    — опис предметної галузі (ця сторінка)
+├── css/
+│   ├── style.css           — основні стилі, селектори, компоненти
+│   └── responsive.css      — медіа-запити (десктоп / планшет / смартфон)
+├── js/
+│   ├── data.js             — дані: масиви об’єктів (класи, види, передісторії)
+│   ├── main.js             — бургер-меню, анімації появи, кнопка «вгору»
+│   ├── auth.js             — вікно авторизації та валідація
+│   ├── home.js             — картки класів, кубики, конструктор героя
+│   └── compendium.js       — пошук у довіднику
+└── images/
+    ├── logo.svg, portrait.svg
+    └── classes/            — іконки класів (SVG)</code></pre>
+        </section>
+
+        <p style="margin-top:2.5rem"><a class="btn btn--ghost" href="../index.html">← Повернутися на головну</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__about">
+        <a href="../index.html" class="logo">
+          <img src="../images/logo.svg" alt="" width="40" height="40">
+          <span class="logo__text">D20 <span>Хроніки</span></span>
+        </a>
+        <p>Цифровий помічник гравця настільної рольової гри Dungeons &amp; Dragons за правилами 2024 року: класи, кидки кубиків, створення персонажа та довідник правил.</p>
+      </div>
+
+      <nav aria-label="Розділи сайту">
+        <h2 class="footer__title">Розділи</h2>
+        <ul class="footer__list">
+          <li><a href="../index.html#classes">Класи</a></li>
+          <li><a href="../index.html#dice">Кубики</a></li>
+          <li><a href="../index.html#creator">Створити героя</a></li>
+          <li><a href="compendium.html">Довідник</a></li>
+          <li><a href="description.html">Про застосунок</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer__title">Проєкт</h2>
+        <address class="footer__contacts">
+          Карпець Мирослав, група ІО-45<br>
+          КПІ ім. Ігоря Сікорського, ФІОТ
+        </address>
+        <ul class="footer__list">
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appWEB-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Репозиторій WEB-застосунку</a></li>
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appRECORD-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Звітний HTML-документ</a></li>
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appINDEPENDENT-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Самостійні роботи</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> D20 Хроніки. Навчальний проєкт.</p>
+      <p>Dungeons &amp; Dragons — торгова марка Wizards of the Coast. Сайт не є офіційним.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

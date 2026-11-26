@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Кубик d20">
+  <defs>
+    <linearGradient id="d20fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c0443b"/>
+      <stop offset="1" stop-color="#5e1717"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="url(#d20fill)" stroke="#f0cd75" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="none" stroke="#f0cd75" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="32,17 46,41 18,41"/>
+    <path d="M32 3 L32 17 M7 17.5 L32 17 L57 17.5 M57 17.5 L46 41 L57 46.5 M46 41 L32 61 L18 41 M7 46.5 L18 41 L7 17.5"/>
+  </g>
+  <text x="32" y="37" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="10.5" fill="#f3e7cc">20</text>
+</svg>

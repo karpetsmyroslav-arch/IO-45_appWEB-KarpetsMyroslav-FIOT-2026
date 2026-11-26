@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Довідник D20 Хроніки: заклинання, зброя, підкласи та стани D&amp;D за правилами 2024 року.">
+  <title>Довідник — D20 Хроніки</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&amp;family=Cormorant+SC:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/compendium.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="../index.html" class="logo" aria-label="D20 Хроніки — на головну">
+        <img src="../images/logo.svg" alt="" width="40" height="40">
+        <span class="logo__text">D20 <span>Хроніки</span></span>
+      </a>
+
+      <button class="burger" id="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="main-nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          <li><a href="../index.html#classes">Класи</a></li>
+          <li><a href="../index.html#abilities">Характеристики</a></li>
+          <li><a href="../index.html#dice">Кубики</a></li>
+          <li><a href="../index.html#creator">Створити героя</a></li>
+          <li><a href="compendium.html" aria-current="page">Довідник</a></li>
+          <li><a href="description.html">Про застосунок</a></li>
+        </ul>
+        <div class="auth-slot" id="auth-slot">
+          <button type="button" class="btn btn--ghost btn--small" data-open-auth="login">Увійти</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <ol class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+        <li><a href="../index.html">Головна</a></li>
+        <li aria-current="page">Довідник</li>
+      </ol>
+      <h1>Довідник шукача пригод</h1>
+      <p>Заклинання, зброя, підкласи та стани за Книгою гравця 2024 року — шпаргалка, яку зручно тримати відкритою під час гри.</p>
+    </section>
+
+    <div class="container layout-side section" style="padding-top:1rem">
+      <nav class="toc panel" aria-labelledby="toc-title">
+        <h2 id="toc-title">Зміст</h2>
+        <ol>
+          <li><a href="#spells">Заклинання</a></li>
+          <li><a href="#weapons">Зброя</a></li>
+          <li><a href="#subclasses">Підкласи</a></li>
+          <li><a href="#conditions">Стани</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+
+        <!-- ===== Заклинання: таблиця з пошуком ===== -->
+        <section id="spells" class="reveal" aria-labelledby="spells-title">
+          <h2 id="spells-title">Заклинання</h2>
+          <div class="toolbar">
+            <div class="field">
+              <label for="spell-search">Пошук за назвою чи ефектом</label>
+              <input type="search" id="spell-search" placeholder="Наприклад, вогонь" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="spell-level">Рівень</label>
+              <select id="spell-level">
+                <option value="all">Усі рівні</option>
+                <option value="0">Замовляння</option>
+                <option value="1">1 рівень</option>
+                <option value="2">2 рівень</option>
+                <option value="3">3 рівень</option>
+              </select>
+            </div>
+            <p class="toolbar__count" id="spell-count" aria-live="polite"></p>
+          </div>
+
+          <div class="table-wrap">
+            <table id="spells-table">
+              <caption>Популярні заклинання</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Заклинання</th>
+                  <th scope="col">Рівень</th>
+                  <th scope="col">Школа</th>
+                  <th scope="col">Час</th>
+                  <th scope="col">Дистанція</th>
+                  <th scope="col">Ефект</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-level="0">
+                  <th scope="row">Вогняний снаряд <small lang="en">(Fire Bolt)</small></th>
+                  <td>Замовляння</td><td>Втілення</td><td>1 дія</td><td>36 м</td><td>1d10 шкоди вогнем</td>
+                </tr>
+                <tr data-level="0">
+                  <th scope="row">Містичний вибух <small lang="en">(Eldritch Blast)</small></th>
+                  <td>Замовляння</td><td>Втілення</td><td>1 дія</td><td>36 м</td><td>1d10 силової шкоди</td>
+                </tr>
+                <tr data-level="0">
+                  <th scope="row">Священне полум’я <small lang="en">(Sacred Flame)</small></th>
+                  <td>Замовляння</td><td>Втілення</td><td>1 дія</td><td>18 м</td><td>1d8 шкоди сяйвом</td>
+                </tr>
+                <tr data-level="0">
+                  <th scope="row">Магічна рука <small lang="en">(Mage Hand)</small></th>
+                  <td>Замовляння</td><td>Виклик</td><td>1 дія</td><td>9 м</td><td>Примарна рука переносить до 5 кг</td>
+                </tr>
+                <tr data-level="1">
+                  <th scope="row">Чарівна стріла <small lang="en">(Magic Missile)</small></th>
+                  <td>1</td><td>Втілення</td><td>1 дія</td><td>36 м</td><td>3 × (1d4 + 1) силової шкоди, без промаху</td>
+                </tr>
+                <tr data-level="1">
+                  <th scope="row">Лікування ран <small lang="en">(Cure Wounds)</small></th>
+                  <td>1</td><td>Огородження</td><td>1 дія</td><td>Дотик</td><td>Відновлює 2d8 + модифікатор хітів</td>
+                </tr>
+                <tr data-level="1">
+                  <th scope="row">Слово зцілення <small lang="en">(Healing Word)</small></th>
+                  <td>1</td><td>Огородження</td><td>1 бонусна дія</td><td>18 м</td><td>Відновлює 2d4 + модифікатор хітів</td>
+                </tr>
+                <tr data-level="1">
+                  <th scope="row">Щит <small lang="en">(Shield)</small></th>
+                  <td>1</td><td>Огородження</td><td>1 реакція</td><td>На себе</td><td>+5 до класу захисту до початку наступного ходу</td>
+                </tr>
+                <tr data-level="2">
+                  <th scope="row">Туманний крок <small lang="en">(Misty Step)</small></th>
+                  <td>2</td><td>Виклик</td><td>1 бонусна дія</td><td>На себе</td><td>Телепортація до 9 м</td>
+                </tr>
+                <tr data-level="2">
+                  <th scope="row">Утримання особи <small lang="en">(Hold Person)</small></th>
+                  <td>2</td><td>Зачарування</td><td>1 дія</td><td>18 м</td><td>Паралізує гуманоїда (рятівний кидок Мудрості)</td>
+                </tr>
+                <tr data-level="3">
+                  <th scope="row">Вогняна куля <small lang="en">(Fireball)</small></th>
+                  <td>3</td><td>Втілення</td><td>1 дія</td><td>45 м</td><td>8d6 шкоди вогнем у радіусі 6 м</td>
+                </tr>
+                <tr data-level="3">
+                  <th scope="row">Блискавка <small lang="en">(Lightning Bolt)</small></th>
+                  <td>3</td><td>Втілення</td><td>1 дія</td><td>Лінія 30 м</td><td>8d6 шкоди електрикою</td>
+                </tr>
+                <tr data-level="3">
+                  <th scope="row">Контрзаклинання <small lang="en">(Counterspell)</small></th>
+                  <td>3</td><td>Огородження</td><td>1 реакція</td><td>18 м</td><td>Ціль робить рятівний кидок Статури; при провалі заклинання розсіюється, а її комірка не витрачається</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="6">У правилах 2024 року лікувальні заклинання належать до школи Огородження, а їхня сила зросла.</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="note" id="spell-empty" hidden>Нічого не знайдено. Спробуйте інший запит.</p>
+        </section>
+
+        <!-- ===== Зброя: rowspan + кілька tbody ===== -->
+        <section id="weapons" class="reveal" aria-labelledby="weapons-title">
+          <h2 id="weapons-title">Зброя</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Зброя за категоріями</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Категорія</th>
+                  <th scope="col">Назва</th>
+                  <th scope="col">Ціна</th>
+                  <th scope="col">Шкода</th>
+                  <th scope="col">Вага</th>
+                  <th scope="col">Властивості</th>
+                  <th scope="col">Майстерність</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Проста, ближній бій</th>
+                  <td>Кинджал</td><td>2 <abbr title="золотих монет">зм</abbr></td><td>1d4 колюча</td><td>0,5 кг</td><td>Фехтувальна, легка, метальна (6/18 м)</td><td>Подвійний удар <small lang="en">(Nick)</small></td>
+                </tr>
+                <tr>
+                  <td>Булава</td><td>5 <abbr title="золотих монет">зм</abbr></td><td>1d6 дробильна</td><td>2 кг</td><td>—</td><td>Ослаблення <small lang="en">(Sap)</small></td>
+                </tr>
+                <tr>
+                  <td>Спис</td><td>1 <abbr title="золота монета">зм</abbr></td><td>1d6 колюча</td><td>1,5 кг</td><td>Метальна (6/18 м), універсальна (1d8)</td><td>Ослаблення <small lang="en">(Sap)</small></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Військова, ближній бій</th>
+                  <td>Довгий меч</td><td>15 <abbr title="золотих монет">зм</abbr></td><td>1d8 рубальна</td><td>1,5 кг</td><td>Універсальна (1d10)</td><td>Ослаблення <small lang="en">(Sap)</small></td>
+                </tr>
+                <tr>
+                  <td>Рапіра</td><td>25 <abbr title="золотих монет">зм</abbr></td><td>1d8 колюча</td><td>1 кг</td><td>Фехтувальна</td><td>Дошкуляння <small lang="en">(Vex)</small></td>
+                </tr>
+                <tr>
+                  <td>Велика сокира</td><td>30 <abbr title="золотих монет">зм</abbr></td><td>1d12 рубальна</td><td>3,5 кг</td><td>Важка, дворучна</td><td>Розрубування <small lang="en">(Cleave)</small></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Дальній бій</th>
+                  <td>Короткий лук</td><td>25 <abbr title="золотих монет">зм</abbr></td><td>1d6 колюча</td><td>1 кг</td><td>Боєприпаси (24/96 м), дворучна</td><td>Дошкуляння <small lang="en">(Vex)</small></td>
+                </tr>
+                <tr>
+                  <td>Довгий лук</td><td>50 <abbr title="золотих монет">зм</abbr></td><td>1d8 колюча</td><td>1 кг</td><td>Боєприпаси (45/180 м), важка, дворучна</td><td>Сповільнення <small lang="en">(Slow)</small></td>
+                </tr>
+                <tr>
+                  <td>Легкий арбалет</td><td>25 <abbr title="золотих монет">зм</abbr></td><td>1d8 колюча</td><td>2,5 кг</td><td>Боєприпаси (24/96 м), перезарядка, дворучна</td><td>Сповільнення <small lang="en">(Slow)</small></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="7">Майстерність зброї (нове у 2024 році): воїни, варвари, паладини, слідопити й пройдисвіти відкривають особливий ефект зброї. Подвійний удар — додаткова атака легкою зброєю без бонусної дії; Ослаблення — завада на наступну атаку цілі; Дошкуляння — перевага на наступну атаку по цілі; Розрубування — удар по сусідньому ворогу; Сповільнення — швидкість цілі −3 м.</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===== Підкласи: багаторівневий список ===== -->
+        <section id="subclasses" class="reveal" aria-labelledby="subclasses-title">
+          <h2 id="subclasses-title">Популярні підкласи</h2>
+          <p>У правилах 2024 року <b>усі класи обирають підклас на 3-му рівні</b>. Нижче — підкласи з Книги гравця 2024 року та їхні ключові вміння.</p>
+          <ol class="multi-list">
+            <li>Воїн
+              <ul>
+                <li>Майстер бою <span lang="en">(Battle Master)</span>
+                  <ul>
+                    <li>Бойова перевага: кістки переваги d8 і бойові прийоми</li>
+                    <li>Учень війни</li>
+                  </ul>
+                </li>
+                <li>Чемпіон <span lang="en">(Champion)</span>
+                  <ul>
+                    <li>Покращений критичний удар (19–20)</li>
+                    <li>Видатний атлет</li>
+                  </ul>
+                </li>
+                <li>Містичний лицар <span lang="en">(Eldritch Knight)</span>
+                  <ul>
+                    <li>Заклинання чарівника</li>
+                    <li>Військовий зв’язок зі зброєю</li>
+                  </ul>
+                </li>
+                <li>Псі-воїн <span lang="en">(Psi Warrior)</span>
+                  <ul>
+                    <li>Псіонічна сила: захисне поле, удар силою думки</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Чарівник
+              <ul>
+                <li>Огороджувач <span lang="en">(Abjurer)</span>
+                  <ul>
+                    <li>Містичний оберіг, що поглинає шкоду</li>
+                  </ul>
+                </li>
+                <li>Віщун <span lang="en">(Diviner)</span>
+                  <ul>
+                    <li>Передвістя — заміна кидка заздалегідь кинутим значенням</li>
+                  </ul>
+                </li>
+                <li>Втілювач <span lang="en">(Evoker)</span>
+                  <ul>
+                    <li>Потужне замовляння</li>
+                    <li>Ліплення заклинань (6 рівень) — союзники не потрапляють під удар</li>
+                  </ul>
+                </li>
+                <li>Ілюзіоніст <span lang="en">(Illusionist)</span>
+                  <ul>
+                    <li>Покращені ілюзії</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Чорнокнижник
+              <ul>
+                <li>Покровитель: Архіфея <span lang="en">(Archfey)</span>
+                  <ul><li>Кроки фей — безкоштовний «Туманний крок» з додатковим ефектом</li></ul>
+                </li>
+                <li>Покровитель: Небожитель <span lang="en">(Celestial)</span>
+                  <ul><li>Цілюще світло</li></ul>
+                </li>
+                <li>Покровитель: Пекельний <span lang="en">(Fiend)</span>
+                  <ul><li>Благословення Темного — тимчасові хіти за перемогу над ворогом</li></ul>
+                </li>
+                <li>Покровитель: Великий Древній <span lang="en">(Great Old One)</span>
+                  <ul><li>Пробуджений розум — телепатичний зв’язок</li></ul>
+                </li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <!-- ===== Стани: список визначень ===== -->
+        <section id="conditions" class="reveal" aria-labelledby="conditions-title">
+          <h2 id="conditions-title">Стани</h2>
+          <dl class="conditions">
+            <div>
+              <dt>Осліплений</dt>
+              <dd>Автоматично провалює перевірки, що потребують зору. Атаки по ньому — з перевагою, його атаки — із завадою.</dd>
+            </div>
+            <div>
+              <dt>Зачарований</dt>
+              <dd>Не може атакувати того, хто його зачарував; той має перевагу на соціальні перевірки проти нього.</dd>
+            </div>
+            <div>
+              <dt>Наляканий</dt>
+              <dd>Завада на перевірки та атаки, поки джерело страху в полі зору; не може наблизитися до нього.</dd>
+            </div>
+            <div>
+              <dt>Схоплений</dt>
+              <dd>Швидкість 0; завада на атаки по всіх, крім того, хто схопив. Той, хто схопив, може переміщати ціль разом із собою.</dd>
+            </div>
+            <div>
+              <dt>Невидимий</dt>
+              <dd>Перевага на ініціативу (раптовість). Атаки по ньому — із завадою, його атаки — з перевагою, якщо ворог його не бачить.</dd>
+            </div>
+            <div>
+              <dt>Отруєний</dt>
+              <dd>Завада на кидки атаки та перевірки характеристик.</dd>
+            </div>
+            <div>
+              <dt>Паралізований</dt>
+              <dd>Недієздатний, швидкість 0, автоматично провалює рятівні кидки Сили та Спритності. Атаки по ньому — з перевагою, влучання з 1,5 м — критичне.</dd>
+            </div>
+            <div>
+              <dt>Лежачий</dt>
+              <dd>Лише повзе або встає (половина швидкості). Його атаки — із завадою; атаки по ньому з 1,5 м — з перевагою, здалеку — із завадою.</dd>
+            </div>
+            <div>
+              <dt>Виснаження</dt>
+              <dd>Рівні 1–6 накопичуються: −2 до D20-тестів і −1,5 м швидкості за кожен рівень. На 6-му рівні — смерть. Тривалий відпочинок знімає 1 рівень.</dd>
+            </div>
+          </dl>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__about">
+        <a href="../index.html" class="logo">
+          <img src="../images/logo.svg" alt="" width="40" height="40">
+          <span class="logo__text">D20 <span>Хроніки</span></span>
+        </a>
+        <p>Цифровий помічник гравця настільної рольової гри Dungeons &amp; Dragons за правилами 2024 року: класи, кидки кубиків, створення персонажа та довідник правил.</p>
+      </div>
+
+      <nav aria-label="Розділи сайту">
+        <h2 class="footer__title">Розділи</h2>
+        <ul class="footer__list">
+          <li><a href="../index.html#classes">Класи</a></li>
+          <li><a href="../index.html#dice">Кубики</a></li>
+          <li><a href="../index.html#creator">Створити героя</a></li>
+          <li><a href="compendium.html">Довідник</a></li>
+          <li><a href="description.html">Про застосунок</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer__title">Проєкт</h2>
+        <address class="footer__contacts">
+          Карпець Мирослав, група ІО-45<br>
+          КПІ ім. Ігоря Сікорського, ФІОТ
+        </address>
+        <ul class="footer__list">
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appWEB-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Репозиторій WEB-застосунку</a></li>
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appRECORD-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Звітний HTML-документ</a></li>
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appINDEPENDENT-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Самостійні роботи</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> D20 Хроніки. Навчальний проєкт.</p>
+      <p>Dungeons &amp; Dragons — торгова марка Wizards of the Coast. Сайт не є офіційним.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
