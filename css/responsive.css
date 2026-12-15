@@ -198,3 +198,9 @@
 
   h1, h2, h3 { color: #000; }
 }
+
+/* ---------- Крамниця (ЛР7) ---------- */
+@media (max-width: 1023.98px) {
+  .shop { grid-template-columns: 1fr; }
+  .cart { position: static; }
+}

@@ -35,6 +35,7 @@
           <li><a href="../index.html#dice">Кубики</a></li>
           <li><a href="../index.html#creator">Створити героя</a></li>
           <li><a href="compendium.html">Довідник</a></li>
+          <li><a href="shop.html">Крамниця</a></li>
           <li><a href="description.html" aria-current="page">Про застосунок</a></li>
         </ul>
         <div class="auth-slot" id="auth-slot">
@@ -200,7 +201,10 @@
 ├── index.html              — головна сторінка
 ├── pages/
 │   ├── compendium.html     — довідник (заклинання, зброя, підкласи, стани)
+│   ├── shop.html           — крамниця спорядження з кошиком
 │   └── description.html    — опис предметної галузі (ця сторінка)
+├── data/
+│   └── equipment.json      — каталог крамниці (завантажується через fetch)
 ├── css/
 │   ├── style.css           — основні стилі, селектори, компоненти
 │   └── responsive.css      — медіа-запити (десктоп / планшет / смартфон)
@@ -208,8 +212,14 @@
 │   ├── data.js             — дані: масиви об’єктів (класи, види, передісторії)
 │   ├── main.js             — бургер-меню, анімації появи, кнопка «вгору»
 │   ├── auth.js             — вікно авторизації та валідація
-│   ├── home.js             — картки класів, кубики, конструктор героя
-│   └── compendium.js       — пошук у довіднику
+│   ├── home.js             — картки класів і вікно опису класу, кубики, конструктор героя
+│   ├── compendium.js       — пошук у довіднику
+│   └── shop/               — ES-модулі крамниці
+│       ├── shop.js         — точка входу: каталог, кошик, слухачі подій
+│       ├── api.js          — HTTP-запит каталогу (fetch, async/await)
+│       ├── cart.js         — кошик: додати, змінити кількість, видалити
+│       ├── storage.js      — робота з localStorage (JSON)
+│       └── pagination.js   — розбиття на сторінки та кнопки пагінації
 └── images/
     ├── logo.svg, portrait.svg
     └── classes/            — іконки класів (SVG)</code></pre>
@@ -237,6 +247,7 @@
           <li><a href="../index.html#dice">Кубики</a></li>
           <li><a href="../index.html#creator">Створити героя</a></li>
           <li><a href="compendium.html">Довідник</a></li>
+          <li><a href="shop.html">Крамниця</a></li>
           <li><a href="description.html">Про застосунок</a></li>
         </ul>
       </nav>

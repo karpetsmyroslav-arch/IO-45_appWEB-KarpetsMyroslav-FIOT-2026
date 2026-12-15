@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Крамниця спорядження D&amp;D 2024: каталог зброї, обладунків і спорядження з кошиком.">
+  <title>Крамниця спорядження — D20 Хроніки</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&amp;family=Cormorant+SC:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <!-- ЛР7: модульний код — точка входу ES-модулів крамниці -->
+  <script type="module" src="../js/shop/shop.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="../index.html" class="logo" aria-label="D20 Хроніки — на головну">
+        <img src="../images/logo.svg" alt="" width="40" height="40">
+        <span class="logo__text">D20 <span>Хроніки</span></span>
+      </a>
+
+      <button class="burger" id="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="main-nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          <li><a href="../index.html#classes">Класи</a></li>
+          <li><a href="../index.html#abilities">Характеристики</a></li>
+          <li><a href="../index.html#dice">Кубики</a></li>
+          <li><a href="../index.html#creator">Створити героя</a></li>
+          <li><a href="compendium.html">Довідник</a></li>
+          <li><a href="shop.html" aria-current="page">Крамниця</a></li>
+          <li><a href="description.html">Про застосунок</a></li>
+        </ul>
+        <div class="auth-slot" id="auth-slot">
+          <button type="button" class="btn btn--ghost btn--small" data-open-auth="login">Увійти</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <ol class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+        <li><a href="../index.html">Головна</a></li>
+        <li aria-current="page">Крамниця</li>
+      </ol>
+      <h1>Крамниця спорядження</h1>
+      <p>Зброя, обладунки та припаси за цінами «Книги гравця» 2024 року. Додайте потрібне до кошика — він збережеться навіть після перезавантаження сторінки.</p>
+    </section>
+
+    <div class="container shop section" style="padding-top:1rem">
+      <section class="shop__catalog" aria-labelledby="catalog-title">
+        <h2 id="catalog-title" class="sr-only">Каталог</h2>
+        <div class="shop__tools">
+          <div class="filters" id="shop-filters" role="group" aria-label="Категорія товарів">
+            <button type="button" class="filter-btn is-active" data-category="all" aria-pressed="true">Усе</button>
+            <button type="button" class="filter-btn" data-category="weapon" aria-pressed="false">Зброя</button>
+            <button type="button" class="filter-btn" data-category="armor" aria-pressed="false">Обладунки</button>
+            <button type="button" class="filter-btn" data-category="gear" aria-pressed="false">Спорядження</button>
+          </div>
+          <label class="shop__search">
+            <span class="sr-only">Пошук у каталозі</span>
+            <input type="search" id="shop-search" placeholder="Пошук: меч, КЗ 14, зілля…" autocomplete="off">
+          </label>
+        </div>
+
+        <p class="note" id="shop-status" aria-live="polite"></p>
+        <ul class="shop__grid" id="shop-grid"></ul>
+        <nav class="pagination" id="shop-pages" aria-label="Сторінки каталогу" hidden></nav>
+        <noscript><p>Увімкніть JavaScript, щоб переглянути каталог.</p></noscript>
+      </section>
+
+      <aside class="cart panel" aria-labelledby="cart-title">
+        <h2 id="cart-title" class="cart__title">Кошик <span class="cart__badge" id="cart-count">0</span></h2>
+        <p class="note" id="cart-empty">Кошик порожній. Оберіть щось у каталозі.</p>
+        <ul class="cart__list" id="cart-list" aria-live="polite"></ul>
+        <p class="note cart__range" id="cart-range"></p>
+        <nav class="pagination pagination--small" id="cart-pages" aria-label="Сторінки кошика" hidden></nav>
+        <p class="cart__total">Разом: <b id="cart-total">0 зм</b></p>
+        <div class="cart__actions">
+          <button type="button" class="btn btn--primary" id="cart-checkout" disabled>Оформити</button>
+          <button type="button" class="btn btn--ghost" id="cart-clear" disabled>Очистити</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__about">
+        <a href="../index.html" class="logo">
+          <img src="../images/logo.svg" alt="" width="40" height="40">
+          <span class="logo__text">D20 <span>Хроніки</span></span>
+        </a>
+        <p>Цифровий помічник гравця настільної рольової гри Dungeons &amp; Dragons за правилами 2024 року: класи, кидки кубиків, створення персонажа та довідник правил.</p>
+      </div>
+
+      <nav aria-label="Розділи сайту">
+        <h2 class="footer__title">Розділи</h2>
+        <ul class="footer__list">
+          <li><a href="../index.html#classes">Класи</a></li>
+          <li><a href="../index.html#dice">Кубики</a></li>
+          <li><a href="../index.html#creator">Створити героя</a></li>
+          <li><a href="compendium.html">Довідник</a></li>
+          <li><a href="shop.html">Крамниця</a></li>
+          <li><a href="description.html">Про застосунок</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer__title">Проєкт</h2>
+        <address class="footer__contacts">
+          Карпець Мирослав, група ІО-45<br>
+          КПІ ім. Ігоря Сікорського, ФІОТ
+        </address>
+        <ul class="footer__list">
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appWEB-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Репозиторій WEB-застосунку</a></li>
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appRECORD-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Звітний HTML-документ</a></li>
+          <li><a href="https://github.com/karpetsmyroslav-arch/IO-45_appINDEPENDENT-KarpetsMyroslav-FIOT-2026" target="_blank" rel="noopener">Самостійні роботи</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> D20 Хроніки. Навчальний проєкт.</p>
+      <p>Dungeons &amp; Dragons — торгова марка Wizards of the Coast. Сайт не є офіційним.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

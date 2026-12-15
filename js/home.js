@@ -29,8 +29,8 @@
     const renderClasses = (role = 'all') => {
       const list = role === 'all' ? CLASSES : CLASSES.filter((cls) => cls.role === role);
 
-      grid.innerHTML = list.map(({ name, en, role: clsRole, hitDie, primary, icon, description }, i) => `
-        <article class="class-card" data-role="${clsRole}" style="--i:${i}">
+      grid.innerHTML = list.map(({ id, name, en, role: clsRole, hitDie, primary, icon, description }, i) => `
+        <article class="class-card" data-id="${id}" data-role="${clsRole}" style="--i:${i}">
           <img class="class-card__icon" src="${icon}" alt="" width="60" height="60" loading="lazy">
           <h3>${name}</h3>
           <p class="class-card__en" lang="en">${en}</p>
@@ -40,6 +40,7 @@
             <li class="tag">Кістка хітів: d${hitDie}</li>
             <li class="tag">${primary}</li>
           </ul>
+          <button type="button" class="class-card__more" aria-haspopup="dialog" aria-label="Детальніше про клас «${name}»">Детальніше →</button>
         </article>`).join('');
     };
 
@@ -55,6 +56,95 @@
     });
 
     renderClasses();
+    initClassModal(grid);
+  };
+
+  /* =================================================================
+     1.1 Модальне вікно класу (ЛР6: делегування подій)
+     Один обробник на контейнері #class-grid обслуговує всі картки,
+     навіть ті, що перемальовуються після фільтрації.
+     ================================================================= */
+  const initClassModal = (grid) => {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="modal class-modal" id="class-modal" aria-hidden="true">
+        <div class="modal__dialog class-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="class-modal-title">
+          <button type="button" class="modal__close" data-close-class aria-label="Закрити вікно">&times;</button>
+          <div class="class-modal__body"></div>
+        </div>
+      </div>`);
+
+    const modal = $('#class-modal');
+    const body = $('.class-modal__body', modal);
+    let lastFocus = null;
+
+    const renderDetails = (cls) => {
+      const { name, en, role, hitDie, primary, icon, description } = cls;
+      const { saves, armor, weapons, features, tip } = CLASS_DETAILS[cls.id];
+      return `
+        <header class="class-modal__head" data-role="${role}">
+          <img class="class-card__icon" src="${icon}" alt="" width="72" height="72">
+          <div>
+            <h2 class="modal__title" id="class-modal-title">${name}</h2>
+            <p class="class-card__en" lang="en">${en} · ${ROLES[role]}</p>
+          </div>
+        </header>
+        <p>${description}</p>
+        <dl class="class-modal__stats">
+          <div><dt>Кістка хітів</dt><dd>d${hitDie}</dd></div>
+          <div><dt>Хіти на 1-му рівні</dt><dd>${hitDie} + мод. Статури</dd></div>
+          <div><dt>Основна характеристика</dt><dd>${primary}</dd></div>
+          <div><dt>Рятівні кидки</dt><dd>${saves.map(abilityName).join(', ')}</dd></div>
+          <div><dt>Обладунки</dt><dd>${armor}</dd></div>
+          <div><dt>Зброя</dt><dd>${weapons}</dd></div>
+        </dl>
+        <h3>Уміння 1-го рівня</h3>
+        <ul class="class-modal__features">${features.map((f) => `<li>${f}</li>`).join('')}</ul>
+        <p class="note">${tip}</p>
+        <a class="btn btn--primary btn--small" href="#creator" data-close-class data-pick-class="${cls.id}">Створити героя цього класу</a>`;
+    };
+
+    const open = (id) => {
+      const cls = CLASSES.find((c) => c.id === id);
+      if (!cls) return;
+      lastFocus = document.activeElement;
+      body.innerHTML = renderDetails(cls);
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      $('.modal__close', modal).focus();
+    };
+
+    const close = () => {
+      if (!modal.classList.contains('is-open')) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      lastFocus?.focus?.();
+    };
+
+    // Делегування: клік у будь-якому місці картки → вікно з описом цього класу.
+    // Клік між картками (по самій сітці) нічого не відкриває.
+    grid.addEventListener('click', (event) => {
+      const card = event.target.closest('.class-card');
+      if (!card || !grid.contains(card)) return;
+      open(card.dataset.id);
+    });
+
+    modal.addEventListener('click', (event) => {
+      const picker = event.target.closest('[data-pick-class]');
+      if (picker) {
+        const select = $('#hero-class');
+        if (select) {
+          select.value = picker.dataset.pickClass;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      if (event.target === modal || event.target.closest('[data-close-class]')) close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+    });
   };
 
   /* =================================================================
